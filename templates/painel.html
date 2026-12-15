@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Meu painel | BANCO BRICS{% endblock %}
+{% block content %}
+<section class="user-dashboard">
+  <div class="dashboard-top">
+    <div>
+      <p class="eyebrow">ÁREA RESTRITA DO USUÁRIO</p>
+      <h1>Olá, {{ current_user.full_name }}.</h1>
+      <p class="muted">Bem-vindo ao seu espaço pessoal de demonstração.</p>
+    </div>
+    <span class="status-pill">Acesso autenticado</span>
+  </div>
+
+  <div class="notice">Este painel é exclusivo para usuários que entraram no sistema. É um ambiente demonstrativo independente: não há conta bancária real, saldo, pagamentos, PIX, depósitos ou transferências.</div>
+
+  <div class="user-summary-grid">
+    <article class="summary-card">
+      <span>SEU USUÁRIO</span><strong>{{ current_user.username }}</strong>
+      <small>Identificação no protótipo</small>
+    </article>
+    <article class="summary-card">
+      <span>SEU E-MAIL</span><strong class="email-value">{{ current_user.email }}</strong>
+      <small>Endereço cadastrado</small>
+    </article>
+    <article class="summary-card">
+      <span>STATUS DO ACESSO</span><strong>{{ 'Ativo' if current_user.is_active else 'Inativo' }}</strong>
+      <small>Conta demonstrativa</small>
+    </article>
+    <article class="summary-card">
+      <span>MEMBRO DESDE</span><strong>{{ current_user.created_at.strftime("%d/%m/%Y") }}</strong>
+      <small>Data de criação do acesso</small>
+    </article>
+  </div>
+
+  <div class="dashboard-columns">
+    <section class="dashboard-panel">
+      <div class="panel-heading"><div><p class="eyebrow">CENTRAL DE AVISOS</p><h2>Notificações</h2></div><span class="count">{{ notifications|length }}</span></div>
+      {% for n in notifications %}
+        <div class="notification-row">
+          <div class="notification-icon">●</div>
+          <div class="notification-content"><strong>{{ n.title }}</strong><p>{{ n.body }}</p><small>{{ n.created_at.strftime("%d/%m/%Y %H:%M") }}</small></div>
+          {% if not n.read_at %}
+            <form method="post" action="{{ url_for('notification_read', nid=n.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="smallbtn" type="submit">Marcar como lida</button></form>
+          {% else %}<span class="read-label">Lida</span>{% endif %}
+        </div>
+      {% else %}
+        <p class="empty-state">Você ainda não possui notificações.</p>
+      {% endfor %}
+    </section>
+
+    <section class="dashboard-panel shortcuts">
+      <p class="eyebrow">ACESSO RÁPIDO</p><h2>Minha conta</h2>
+      <a href="{{ url_for('perfil') }}">Ver meus dados <span>→</span></a>
+      <a href="{{ url_for('sobre') }}">Sobre o projeto <span>→</span></a>
+      <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit">Encerrar sessão <span>→</span></button></form>
+    </section>
+  </div>
+</section>
+{% endblock %}
