@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-br"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b0f">
+<meta name="description" content="Plataforma independente de tecnologia financeira em ambiente de testes.">
+<title>{% block title %}BANCO BRICS | Plataforma digital{% endblock %}</title>
+<link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}"></head><body>
+<div class="warningbar"><strong>AVISO IMPORTANTE</strong> — projeto independente; não é banco, não possui vínculo com o NDB/BRICS ou governos e não oferece serviços financeiros reais.</div>
+<div class="shell"><aside class="sidebar">
+<a class="logo" href="{{url_for('index')}}" aria-label="Página inicial"><img src="https://i.ibb.co/gFy2HCN9/Banco-BRICS-Gold-Swoosh-Logo-1.png" alt="Identidade visual da plataforma"></a>
+<div class="side-caption">NAVEGAÇÃO</div><nav aria-label="Menu principal">
+<a href="{{url_for('index')}}" class="{% if request.endpoint == 'index' %}current{% endif %}"><span>⌂</span> Início</a>
+<a href="{{url_for('index')}}#slides"><span>▧</span> Apresentação</a><a href="{{url_for('index')}}#sobre"><span>◈</span> Sobre o projeto</a>
+<a href="{{url_for('index')}}#recursos"><span>▦</span> Recursos da plataforma</a><a href="{{url_for('index')}}#seguranca"><span>♢</span> Segurança demonstrativa</a>
+<a href="{{url_for('index')}}#duvidas"><span>?</span> Dúvidas frequentes</a>
+{% if current_user.is_authenticated %}<div class="side-caption">ÁREA DO CLIENTE</div><a href="{{url_for('painel')}}"><span>▣</span> Meu painel</a><a href="{{url_for('conta')}}"><span>◉</span> Minha conta</a><a href="{{url_for('pix')}}"><span>⇄</span> PIX</a><a href="{{url_for('extrato')}}"><span>▤</span> Extrato</a><a href="{{url_for('depositos')}}"><span>＋</span> Depósitos</a><a href="{{url_for('investimentos')}}"><span>◇</span> Investimentos</a><a href="{{url_for('perfil')}}"><span>♙</span> Meu perfil</a>
+{% if current_user.role=='admin' %}<div class="side-caption">ADMINISTRAÇÃO</div><a href="{{url_for('admin_dashboard')}}"><span>▤</span> Dashboard admin</a><a href="{{url_for('admin_users')}}"><span>♙</span> Usuários</a><a href="{{url_for('admin_logins')}}"><span>⇥</span> Histórico de acessos</a><a href="{{url_for('admin_audit')}}"><span>◷</span> Auditoria</a>{% endif %}
+<form method="post" action="{{url_for('logout')}}"><input type="hidden" name="csrf_token" value="{{csrf_token()}}"><button type="submit"><span>↪</span> Sair da conta</button></form>
+{% else %}<div class="side-caption">ACESSO DE TESTE</div><a href="{{url_for('cadastro')}}"><span>＋</span> Criar acesso</a><a href="{{url_for('login')}}"><span>⇥</span> Entrar</a>{% endif %}
+</nav><div class="side-status"><span class="status-dot"></span> AMBIENTE DE TESTES<br><small>Projeto independente · 2026</small></div></aside>
+<main class="main">{% with messages=get_flashed_messages(with_categories=true) %}{% for cat,msg in messages %}<div class="flash {{cat}}">{{msg}}</div>{% endfor %}{% endwith %}{% block content %}{% endblock %}
+<footer><span>© 2026 BANCO BRICS — nome e identidade visual usados neste protótipo independente.</span><a href="{{url_for('sobre')}}">Aviso e finalidade do projeto</a></footer></main></div></body></html>
