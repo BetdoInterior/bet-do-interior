@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Meu painel | BANCO BRICS{% endblock %}
+{% block content %}
+<section class="user-dashboard">
+  <div class="dashboard-top"><div><p class="eyebrow">ÁREA DO CLIENTE</p><h1>Olá, {{ current_user.full_name }}.</h1><p class="muted">Acesse os recursos disponíveis na plataforma.</p></div><span class="status-pill">Acesso autenticado</span></div>
+  <div class="notice">Você está em um ambiente de testes independente. Saldos, PIX, depósitos e lançamentos não representam dinheiro real nem operações liquidadas.</div>
+  <div class="finance-grid">
+    <a class="summary-card" href="{{url_for('conta')}}"><span>CONTA</span><strong>Minha conta</strong><small>Saldo e movimentações de teste →</small></a>
+    <a class="summary-card" href="{{url_for('pix')}}"><span>PAGAMENTOS</span><strong>PIX</strong><small>Fluxos e chaves de teste →</small></a>
+    <a class="summary-card" href="{{url_for('extrato')}}"><span>HISTÓRICO</span><strong>Extrato</strong><small>Consulte os lançamentos →</small></a>
+    <a class="summary-card" href="{{url_for('depositos')}}"><span>CRÉDITOS</span><strong>Depósitos</strong><small>Créditos fictícios →</small></a>
+    <a class="summary-card" href="{{url_for('investimentos')}}"><span>PLANEJAMENTO</span><strong>Investimentos</strong><small>Conteúdo educativo →</small></a>
+    <a class="summary-card" href="{{url_for('perfil')}}"><span>CADASTRO</span><strong>Meu perfil</strong><small>Dados de acesso →</small></a>
+  </div>
+  <div class="dashboard-columns"><section class="dashboard-panel"><div class="panel-heading"><div><p class="eyebrow">CENTRAL DE AVISOS</p><h2>Notificações</h2></div><span class="count">{{ notifications|length }}</span></div>
+  {% for n in notifications %}<div class="notification-row"><div class="notification-icon">●</div><div class="notification-content"><strong>{{n.title}}</strong><p>{{n.body}}</p><small>{{n.created_at.strftime("%d/%m/%Y %H:%M")}}</small></div>{% if not n.read_at %}<form method="post" action="{{url_for('notification_read',nid=n.id)}}"><input type="hidden" name="csrf_token" value="{{csrf_token()}}"><button class="smallbtn" type="submit">Marcar como lida</button></form>{% else %}<span class="read-label">Lida</span>{% endif %}</div>{% else %}<p class="empty-state">Você ainda não possui notificações.</p>{% endfor %}</section>
+  <section class="dashboard-panel shortcuts"><p class="eyebrow">SEU ACESSO</p><h2>Dados da conta</h2><p><strong>{{current_user.username}}</strong></p><p>{{current_user.email}}</p><p class="muted">Cliente desde {{current_user.created_at.strftime("%d/%m/%Y")}}</p></section></div>
+</section>{% endblock %}
