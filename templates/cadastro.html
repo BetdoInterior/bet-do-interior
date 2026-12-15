@@ -1,8 +1,0 @@
-{% extends "base.html" %}{% block title %}Criar conta | BANCO BRICS{% endblock %}
-{% block content %}<section class="form-wrap"><p class="eyebrow">CADASTRO DE TESTE</p><h1>Criar conta</h1><p class="warning">Informe apenas dados fictícios. Não use senha de banco, CPF, cartão ou dados reais.</p>
-<form method="post" class="panel-form">{{ form.hidden_tag() }}
-<label>{{ form.name.label }}{{ form.name(placeholder="Nome para demonstração", autocomplete="name") }}</label>{% for e in form.name.errors %}<small class="error">{{ e }}</small>{% endfor %}
-<label>{{ form.email.label }}{{ form.email(placeholder="voce@exemplo.com", autocomplete="email") }}</label>{% for e in form.email.errors %}<small class="error">{{ e }}</small>{% endfor %}
-<label>{{ form.password.label }}{{ form.password(placeholder="Mínimo de 8 caracteres", autocomplete="new-password") }}</label>{% for e in form.password.errors %}<small class="error">{{ e }}</small>{% endfor %}
-<label>{{ form.confirm.label }}{{ form.confirm(placeholder="Repita a senha", autocomplete="new-password") }}</label>{% for e in form.confirm.errors %}<small class="error">{{ e }}</small>{% endfor %}
-<button class="btn gold full" type="submit">Criar acesso de demonstração</button></form><p class="muted center">Já possui acesso? <a href="{{ url_for('login') }}">Entrar</a></p></section>{% endblock %}

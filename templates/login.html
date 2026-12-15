@@ -1,7 +1,0 @@
-{% extends "base.html" %}{% block title %}Entrar | BANCO BRICS{% endblock %}
-{% block content %}<section class="form-wrap"><p class="eyebrow">ACESSO DE TESTE</p><h1>Entrar</h1><p class="muted">Use somente a conta fictícia criada neste protótipo.</p>
-<form method="post" class="panel-form">{{ form.hidden_tag() }}
-<label>{{ form.email.label }}{{ form.email(placeholder="voce@exemplo.com", autocomplete="email") }}</label>{% for e in form.email.errors %}<small class="error">{{ e }}</small>{% endfor %}
-<label>{{ form.password.label }}{{ form.password(placeholder="Sua senha de demonstração", autocomplete="current-password") }}</label>{% for e in form.password.errors %}<small class="error">{{ e }}</small>{% endfor %}
-<label class="check">{{ form.remember() }} Manter conectado</label>
-<button class="btn gold full" type="submit">Entrar no ambiente demo</button></form><p class="muted center">Ainda não tem acesso? <a href="{{ url_for('cadastro') }}">Criar conta de demonstração</a></p></section>{% endblock %}
