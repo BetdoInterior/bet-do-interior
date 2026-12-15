@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Painel{% endblock %}
+{% block content %}
+<section class="dashboard-head">
+  <div class="eyebrow">PAINEL PESSOAL • DEMONSTRAÇÃO</div>
+  <h1>Olá, {{ current_user.name }}.</h1>
+  <p class="muted">Seu acesso ao protótipo está ativo.</p>
+</section>
+<div class="dashboard-grid">
+  <article class="dash-card wide">
+    <span class="card-label">STATUS DA CONTA DEMONSTRATIVA</span>
+    <h2 class="gold-text">Acesso ativo</h2>
+    <p>Este painel serve para testar autenticação, navegação e perfil. Não existe saldo ou conta bancária real associado a este usuário.</p>
+  </article>
+  <article class="dash-card">
+    <span class="card-label">PERFIL</span>
+    <h3>{{ current_user.name }}</h3>
+    <p>{{ current_user.email }}</p>
+    <a class="text-link" href="{{ url_for('profile') }}">Editar perfil →</a>
+  </article>
+  <article class="dash-card">
+    <span class="card-label">SEGURANÇA</span>
+    <h3>Senha protegida</h3>
+    <p>A senha é armazenada como hash, não em texto puro.</p>
+  </article>
+</div>
+<div class="notice"><strong>Modo de demonstração:</strong> não há PIX, transferências, depósitos, cartões ativos, crédito ou investimentos reais neste sistema.</div>
+{% endblock %}

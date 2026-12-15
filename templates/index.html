@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Início{% endblock %}
+{% block content %}
+<section class="welcome">
+  <div class="welcome-copy">
+    <div class="eyebrow">EXPERIÊNCIA DIGITAL • PROTÓTIPO</div>
+    <h1>Uma experiência digital com <em>identidade própria.</em></h1>
+    <p>Conheça o protótipo de navegação do Banco BRICS. Crie um acesso demonstrativo para explorar o painel e as funções de perfil.</p>
+    <div class="actions">
+      <a class="button primary" href="{{ url_for('register') }}">Criar cadastro</a>
+      <a class="button secondary" href="{{ url_for('login') }}">Já tenho acesso</a>
+    </div>
+  </div>
+  <div class="welcome-art">
+    <img src="https://i.ibb.co/qMC4k4sK/Banco-BRICS-Conta-Aberta-com-Sucesso.png" alt="Arte conceitual Banco BRICS">
+  </div>
+</section>
+<div class="notice"><strong>Importante:</strong> este protótipo não abre contas bancárias reais, não movimenta dinheiro e não solicita CPF, dados de cartão ou senhas de outros serviços.</div>
+{% endblock %}

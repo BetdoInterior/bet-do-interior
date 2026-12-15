@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Meu perfil{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+  <div class="auth-card">
+    <div class="eyebrow">CONFIGURAÇÕES</div>
+    <h1>Meu perfil</h1>
+    <p class="muted">Atualize o nome exibido no protótipo.</p>
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="name">Nome</label>
+      <input id="name" name="name" value="{{ current_user.name }}" minlength="2" maxlength="80" required>
+      <label>E-mail</label>
+      <input value="{{ current_user.email }}" disabled>
+      <button class="button primary full" type="submit">Salvar alterações</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
