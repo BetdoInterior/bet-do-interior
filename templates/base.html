@@ -1,0 +1,28 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}BANCO BRICS | Protótipo{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}"></head>
+<body>
+<div class="demo-warning">PROTÓTIPO INDEPENDENTE — não é uma instituição financeira e não oferece serviços bancários reais.</div>
+<div class="shell">
+<aside class="sidebar">
+<a href="{{ url_for('inicio') }}" class="logo"><img src="https://i.ibb.co/gFy2HCN9/Banco-BRICS-Gold-Swoosh-Logo-1.png" alt="Emblema BANCO BRICS"></a>
+<nav class="menu">
+<div class="menu-caption">MENU PRINCIPAL</div>
+<a href="{{ url_for('inicio') }}"><span>⌂</span> Início</a>
+<a href="{{ url_for('inicio') }}#slides"><span>▧</span> Apresentação</a>
+{% if current_user.is_authenticated %}
+<a href="{{ url_for('painel') }}"><span>▦</span> Visão geral</a>
+{% else %}
+<a href="{{ url_for('cadastro') }}"><span>＋</span> Criar acesso</a>
+<a href="{{ url_for('entrar') }}"><span>⇥</span> Entrar</a>
+{% endif %}
+<div class="menu-caption">INFORMAÇÕES</div>
+<a href="{{ url_for('sobre') }}"><span>ⓘ</span> Sobre o projeto</a>
+<a href="{{ url_for('ajuda') }}"><span>?</span> Ajuda e suporte</a>
+{% if current_user.is_authenticated %}<form method="post" action="{{ url_for('sair') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button><span>↪</span> Sair</button></form>{% endif %}
+</nav>
+<div class="sidebar-foot">AMBIENTE DE TESTE<br><small>Projeto demonstrativo independente</small></div>
+</aside>
+<main class="main">
+{% with msgs=get_flashed_messages(with_categories=true) %}{% if msgs %}<div class="alerts">{% for cat,msg in msgs %}<div class="alert {{cat}}">{{msg}}</div>{% endfor %}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}
+<footer>© 2026 BANCO BRICS — protótipo independente para demonstração de interface.</footer>
+</main></div></body></html>

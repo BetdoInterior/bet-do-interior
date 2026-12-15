@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Criar acesso | BANCO BRICS{% endblock %}{% block content %}
+<section class="form-page"><p class="eyebrow">NOVO ACESSO DEMONSTRATIVO</p><h1>Crie seu acesso</h1><p class="muted">Preencha os campos abaixo com informações de teste. Não use credenciais ou documentos reais de banco.</p>
+<div class="notice">Este formulário pertence a um protótipo independente. Não informe CPF, RG, endereço, dados de cartão, PIX ou senhas utilizadas em outros serviços.</div>
+<form method="post" class="form-card">{{form.hidden_tag()}}
+<div class="field">{{form.full_name.label}}{{form.full_name(placeholder="Ex.: Usuário de Teste",autocomplete="off")}}{% for e in form.full_name.errors %}<small>{{e}}</small>{% endfor %}</div>
+<div class="field">{{form.username.label}}{{form.username(placeholder="usuario_teste",autocomplete="username")}}{% for e in form.username.errors %}<small>{{e}}</small>{% endfor %}</div>
+<div class="field">{{form.email.label}}{{form.email(placeholder="teste@exemplo.com",autocomplete="off")}}{% for e in form.email.errors %}<small>{{e}}</small>{% endfor %}</div>
+<div class="field">{{form.password.label}}{{form.password(placeholder="Mínimo de 10 caracteres",autocomplete="new-password")}}{% for e in form.password.errors %}<small>{{e}}</small>{% endfor %}</div>
+<div class="field">{{form.confirm.label}}{{form.confirm(placeholder="Digite a senha novamente",autocomplete="new-password")}}{% for e in form.confirm.errors %}<small>{{e}}</small>{% endfor %}</div>
+<label class="terms">{{form.terms()}} Li e aceito que este é apenas um protótipo demonstrativo.</label>{% for e in form.terms.errors %}<small>{{e}}</small>{% endfor %}
+<button class="btn gold wide" type="submit">Criar acesso de demonstração</button></form><p class="center muted">Já possui acesso? <a href="{{url_for('entrar')}}">Entrar</a></p></section>{% endblock %}

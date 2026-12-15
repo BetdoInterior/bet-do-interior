@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}BANCO BRICS | Início{% endblock %}{% block content %}
+<section class="welcome"><p class="eyebrow">AMBIENTE DIGITAL DEMONSTRATIVO</p><h1>Bem-vindo ao projeto<br><em>BANCO BRICS</em></h1><p>Explore a interface de demonstração e teste o fluxo de criação de acesso e autenticação.</p><div class="actions"><a class="btn gold" href="{{url_for('cadastro')}}">Criar acesso de teste</a><a class="btn ghost" href="{{url_for('entrar')}}">Entrar</a></div></section>
+<section class="slider-section" id="slides"><div class="section-heading"><div><p class="eyebrow">DESTAQUES</p><h2>Conheça a apresentação</h2></div><div class="slider-controls"><button type="button" onclick="stepSlide(-1)" aria-label="Anterior">‹</button><button type="button" onclick="stepSlide(1)" aria-label="Próximo">›</button></div></div>
+<div class="slider" id="slider">
+<div class="slide active"><img src="https://i.ibb.co/v6qkYP64/Banco-BRICS-Liberdade-e-Rendimento.png" alt="Liberdade e rendimento"></div>
+<div class="slide"><img src="https://i.ibb.co/Ldyb3trj/Banco-BRICS-Solidez-e-Crescimento.png" alt="Solidez e crescimento"></div>
+<div class="slide"><img src="https://i.ibb.co/qMC4k4sK/Banco-BRICS-Conta-Aberta-com-Sucesso.png" alt="Conta aberta com sucesso"></div>
+</div><div class="dots"><button class="dot active" onclick="setSlide(0)" aria-label="Slide 1"></button><button class="dot" onclick="setSlide(1)" aria-label="Slide 2"></button><button class="dot" onclick="setSlide(2)" aria-label="Slide 3"></button></div></section>
+<section class="feature-grid"><article><b>01</b><h3>Interface</h3><p>Navegação organizada com menu lateral.</p></article><article><b>02</b><h3>Acesso</h3><p>Cadastro e login de demonstração com senha protegida por hash.</p></article><article><b>03</b><h3>Banco de dados</h3><p>Estrutura PostgreSQL pronta para conexão pela Railway.</p></article></section>
+<script src="{{url_for('static',filename='js/slider.js')}}"></script>{% endblock %}
