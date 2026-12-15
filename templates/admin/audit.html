@@ -1,1 +1,0 @@
-{% extends "base.html" %}{% block content %}<section class="formpage"><h1>Auditoria</h1>{% for x in logs %}<div class="logrow"><b>{{x.action}}</b><p>{{x.details or ''}} · Alvo: {{x.target_type or '-'}} {{x.target_id or ''}}</p><small>{{x.created_at}} · usuário ator: {{x.actor_user_id or 'sistema'}}</small></div>{% else %}<p>Sem registros.</p>{% endfor %}</section>{% endblock %}
