@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Painel demo | BANCO BRICS{% endblock %}
+{% block content %}<section class="dashboard"><p class="eyebrow">ÁREA DE TESTE</p><h1>Olá, {{ current_user.name }}.</h1><p class="warning">Este painel é apenas demonstrativo. Não exibe saldo real nem permite movimentações financeiras.</p>
+<div class="dashboard-card"><span>STATUS DO ACESSO</span><strong>Conta de demonstração ativa</strong><p>Cadastro criado em {{ current_user.created_at.strftime("%d/%m/%Y") }}.</p></div>
+<div class="dashboard-card"><span>RECURSOS</span><strong>Autenticação e navegação</strong><p>Você pode testar o fluxo de entrada, saída e sessão.</p></div>
+<form method="post" action="{{ url_for('sair') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn outline" type="submit">Sair da demonstração</button></form></section>{% endblock %}

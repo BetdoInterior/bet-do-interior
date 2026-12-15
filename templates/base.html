@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}BANCO BRICS | Protótipo{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="demo-strip">PROTÓTIPO DEMONSTRATIVO — não é uma instituição financeira e não realiza operações bancárias.</div>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="Página inicial BANCO BRICS">
+        <img src="https://i.ibb.co/qMC4k4sK/Banco-BRICS-Conta-Aberta-com-Sucesso.png" alt="Arte de marca BANCO BRICS">
+      </a>
+      <div class="brand-name">BANCO <span>BRICS</span></div>
+      <nav>
+        <a href="{{ url_for('index') }}">Início</a>
+        <a href="{{ url_for('index') }}#sobre">Sobre o projeto</a>
+        {% if current_user.is_authenticated %}
+          <a href="{{ url_for('painel') }}">Painel demonstrativo</a>
+          <form method="post" action="{{ url_for('sair') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="nav-button">Sair</button></form>
+        {% else %}
+          <a href="{{ url_for('login') }}">Entrar</a>
+          <a href="{{ url_for('cadastro') }}">Criar conta demo</a>
+        {% endif %}
+      </nav>
+      <p class="side-note">Ambiente de demonstração independente.</p>
+    </aside>
+    <main class="main">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}<div class="messages">{% for category, message in messages %}<div class="message {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+      <footer>© 2026 BANCO BRICS — interface demonstrativa independente.</footer>
+    </main>
+  </div>
+</body>
+</html>
